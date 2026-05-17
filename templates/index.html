@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Detector AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: black;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>📧 Spam Detector AI</h1>
+
+    <input type="text" id="message" placeholder="Enter message">
+
+    <br>
+
+    <button onclick="checkSpam()">Check</button>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+function checkSpam() {
+    let msg = document.getElementById("message").value;
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "message=" + msg
+    })
+    .then(res => res.json())
+    .then(data => {
+        const resultElement = document.getElementById("result");
+
+resultElement.innerText = data.result;
+
+if (data.result === "🚨 Spam Message") {
+    resultElement.style.color = "red";
+} else {
+    resultElement.style.color = "lightgreen";
+}
+    });
+}
+</script>
+
+</body>
+</html>
